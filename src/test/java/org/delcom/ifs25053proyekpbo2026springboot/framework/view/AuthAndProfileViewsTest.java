@@ -60,7 +60,7 @@ class AuthAndProfileViewsTest {
         _click(_get(Button.class, spec -> spec.withText("Daftar Akun")));
 
         assertThat(authSession.isLoggedIn()).isTrue();
-        assertThat(_get(H1.class).getText()).isEqualTo("Beranda JajanKu");
+        assertThat(_get(H1.class).getText()).isEqualTo("Hari ini makan apa?");
 
         UI.getCurrent().navigate("profile");
         assertThat(_get(H1.class).getText()).isEqualTo("Profil Saya");
