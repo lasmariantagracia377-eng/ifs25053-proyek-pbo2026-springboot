@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Logo placeholder JajanKu">
+  <rect width="32" height="32" rx="8" fill="#B5451B"/>
+  <circle cx="16" cy="16" r="8" fill="none" stroke="#FAF7F2" stroke-width="2.5"/>
+  <circle cx="16" cy="16" r="2.5" fill="#FAF7F2"/>
+</svg>
