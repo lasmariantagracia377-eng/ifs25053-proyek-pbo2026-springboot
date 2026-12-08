@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: jajanku
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pbo2026_jajanku}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:}
+  servlet:
+    multipart:
+      max-file-size: 4MB
+      max-request-size: 5MB
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      cookie:
+        name: JAJANKUSESSION
+        http-only: true
+        same-site: lax
+
+vaadin:
+  allowed-packages: org.delcom.ifs25053proyekpbo2026springboot,com.vaadin,org.vaadin
+
+jajanku:
+  cookie-secret: ${APP_COOKIE_SECRET:local-dev-secret-minimal-32-bytes-jajanku}
+  cookie-secure: ${COOKIE_SECURE:false}
+  upload-dir: ${APP_UPLOAD_DIR:./uploads}
+  ai:
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${ANTHROPIC_MODEL:claude-haiku-4-5}
+    base-url: ${ANTHROPIC_BASE_URL:https://api.anthropic.com/v1/messages}
+    daily-quota: ${AI_DAILY_QUOTA:10}
+  root:
+    username: ${ROOT_USERNAME:admin}
+    password: ${ROOT_PASSWORD:}
+    fullname: ${ROOT_FULLNAME:Administrator JajanKu}

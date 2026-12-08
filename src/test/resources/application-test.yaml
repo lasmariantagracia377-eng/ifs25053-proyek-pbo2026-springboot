@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:jajanku_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+jajanku:
+  cookie-secret: test-cookie-secret-minimal-32-bytes-long
+  cookie-secure: false
+  upload-dir: ./target/test-uploads
+  ai:
+    api-key: ""
+    model: claude-haiku-4-5
+    base-url: http://localhost:1/messages
+    daily-quota: 10
+  root:
+    username: admin
+    password: admin-test-password
+    fullname: Admin Test
