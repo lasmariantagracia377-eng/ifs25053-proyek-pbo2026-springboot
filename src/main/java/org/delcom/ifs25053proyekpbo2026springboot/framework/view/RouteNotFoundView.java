@@ -23,7 +23,7 @@ public class RouteNotFoundView extends Main implements HasErrorParameter<NotFoun
         H1 title = new H1("Halaman Tidak Ditemukan");
         Paragraph info = new Paragraph("Alamat yang kamu buka tidak tersedia di JajanKu.");
         info.addClassName(GridStyles.MUTED);
-        RouterLink backLink = new RouterLink("Kembali ke Beranda", LoginView.class);
+        RouterLink backLink = new RouterLink("Kembali ke Beranda", DashboardView.class);
 
         VerticalLayout card = new VerticalLayout(title, info, backLink);
         card.addClassName(GridStyles.AUTH_CARD);
