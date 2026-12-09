@@ -106,7 +106,8 @@ public class PlaceFormDialog extends Dialog {
             }
         }));
         upload.setMaxFileSize(FileStorage.MAX_BYTES);
-        upload.setAcceptedFileTypes("image/jpeg", "image/png", "image/webp", ".jpg", ".jpeg", ".png", ".webp");
+        upload.setAcceptedMimeTypes("image/jpeg", "image/png", "image/webp");
+        upload.setAcceptedFileExtensions(".jpg", ".jpeg", ".png", ".webp");
         upload.setUploadButton(new Button("Unggah Foto (Maks 3 MB)"));
 
         Button removePhotoBtn = new Button("Hapus Foto", e -> {

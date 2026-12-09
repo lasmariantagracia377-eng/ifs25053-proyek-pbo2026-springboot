@@ -9,6 +9,13 @@ spring:
     multipart:
       max-file-size: 4MB
       max-request-size: 5MB
+  devtools:
+    restart:
+      enabled: true
+      poll-interval: 1s
+      quiet-period: 400ms
+    livereload:
+      enabled: false
 
 server:
   port: ${SERVER_PORT:8080}
@@ -20,7 +27,17 @@ server:
         same-site: lax
 
 vaadin:
-  allowed-packages: org.delcom.ifs25053proyekpbo2026springboot,com.vaadin,org.vaadin
+  launch-browser: false
+  eager-server-load: true
+  react:
+    enable: false
+  liveReload:
+    enabled: false
+  devmode:
+    devTools:
+      enabled: false
+    liveReload:
+      enabled: false
 
 jajanku:
   cookie-secret: ${APP_COOKIE_SECRET:local-dev-secret-minimal-32-bytes-jajanku}

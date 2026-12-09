@@ -1,12 +1,38 @@
 HELP.md
+.env
+!.env.example
+uploads/
+*.log
+*.mv.db
+*.trace.db
 target/
+latest-app.zip
+app.jar
+trivy-results.sarif
+.trivy-cache/
+.scannerwork/
+.mvn/timing.properties
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
-.env
-uploads/
-*.log
-out/
+
+### Vaadin / Frontend ###
+node_modules/
+node/
+pnpm-lock.yaml
+.pnpm-store/
+src/main/frontend/
+src/main/bundles/
+vite.config.ts
+vite.generated.ts
+tsconfig.json
+webpack.generated.js
+types.d.ts
+package.json
+package-lock.json
+yarn.lock
+bun.lockb
+.vaadin/
 
 ### STS ###
 .apt_generated
@@ -18,10 +44,11 @@ out/
 .sts4-cache
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
+out/
 
 ### NetBeans ###
 /nbproject/private/
@@ -35,3 +62,6 @@ build/
 
 ### VS Code ###
 .vscode/
+hs_err_pid*
+replay_pid*
+.attach_pid*

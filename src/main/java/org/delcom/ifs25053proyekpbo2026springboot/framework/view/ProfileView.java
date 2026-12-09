@@ -78,7 +78,8 @@ public class ProfileView extends Div implements BeforeEnterObserver {
             }
         }));
         photoUpload.setMaxFileSize(FileStorage.MAX_BYTES);
-        photoUpload.setAcceptedFileTypes("image/jpeg", "image/png", "image/webp", ".jpg", ".jpeg", ".png", ".webp");
+        photoUpload.setAcceptedMimeTypes("image/jpeg", "image/png", "image/webp");
+        photoUpload.setAcceptedFileExtensions(".jpg", ".jpeg", ".png", ".webp");
         photoUpload.setUploadButton(new Button("Pilih Foto Profil (Maks 3 MB)"));
 
         Button clearPhotoBtn = new Button("Hapus Foto", e -> {
