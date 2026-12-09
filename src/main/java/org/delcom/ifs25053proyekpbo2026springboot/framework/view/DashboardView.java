@@ -25,6 +25,7 @@ import org.delcom.ifs25053proyekpbo2026springboot.framework.view.component.Empty
 import org.delcom.ifs25053proyekpbo2026springboot.framework.view.component.PlaceCard;
 import org.delcom.ifs25053proyekpbo2026springboot.framework.view.component.StatCard;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.PlaceUseCase;
+import org.delcom.ifs25053proyekpbo2026springboot.usecase.SamplePlaceUseCase;
 
 import java.time.Clock;
 import java.util.List;
@@ -38,6 +39,7 @@ public class DashboardView extends Div implements BeforeEnterObserver {
 
     private final AuthSession authSession;
     private final PlaceUseCase placeUseCase;
+    private final SamplePlaceUseCase samplePlaceUseCase;
     private final PlacePresenter presenter;
     private final FileStorage fileStorage;
     private final Clock clock;
@@ -47,12 +49,14 @@ public class DashboardView extends Div implements BeforeEnterObserver {
     public DashboardView(
             AuthSession authSession,
             PlaceUseCase placeUseCase,
+            SamplePlaceUseCase samplePlaceUseCase,
             PlacePresenter presenter,
             FileStorage fileStorage,
             Clock clock
     ) {
         this.authSession = authSession;
         this.placeUseCase = placeUseCase;
+        this.samplePlaceUseCase = samplePlaceUseCase;
         this.presenter = presenter;
         this.fileStorage = fileStorage;
         this.clock = clock;
@@ -115,7 +119,10 @@ public class DashboardView extends Div implements BeforeEnterObserver {
         Button recoBtn = new Button("Cari Rekomendasi",
                 e -> getUI().ifPresent(ui -> ui.navigate("recommendations")));
 
-        Div actionGroup = new Div(addBtn, recoBtn);
+        Button sampleBtn = new Button("Buat Data Contoh AI",
+                e -> PlaceUiActions.generateSamples(samplePlaceUseCase, userId, this::refresh));
+
+        Div actionGroup = new Div(addBtn, recoBtn, sampleBtn);
         actionGroup.addClassName(GridStyles.ACTION_GROUP);
 
         Div hero = new Div(textBox, actionGroup);

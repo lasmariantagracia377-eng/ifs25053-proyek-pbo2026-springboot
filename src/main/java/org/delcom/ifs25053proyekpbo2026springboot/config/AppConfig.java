@@ -4,10 +4,12 @@ import jakarta.servlet.Filter;
 import jakarta.servlet.http.HttpServletResponse;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.AiHttpTransport;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.AiResponseParser;
+import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.AiSamplePlaceGenerator;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.ClaudeRecommendationEngine;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.JdkAiHttpTransport;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.PromptBuilder;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.RuleBasedRecommendationEngine;
+import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.RuleBasedSamplePlaceGenerator;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.presenter.PlacePresenter;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.repository.JdbcPlaceRepository;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.repository.JdbcRecommendationRepository;
@@ -22,6 +24,7 @@ import org.delcom.ifs25053proyekpbo2026springboot.framework.auth.AuthSession;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.AuthUseCase;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.PlaceUseCase;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.RecommendationUseCase;
+import org.delcom.ifs25053proyekpbo2026springboot.usecase.SamplePlaceUseCase;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.UserUseCase;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
@@ -118,6 +121,32 @@ public class AppConfig {
     ) {
         return new ClaudeRecommendationEngine(
                 aiHttpTransport, promptBuilder, aiResponseParser, objectMapper, baseUrl, apiKey, model);
+    }
+
+    @Bean
+    public AiSamplePlaceGenerator aiSamplePlaceGenerator(
+            AiHttpTransport aiHttpTransport,
+            ObjectMapper objectMapper,
+            Clock businessClock,
+            @Value("${jajanku.ai.base-url:https://delcom.org/api/v1}") String baseUrl,
+            @Value("${jajanku.ai.api-key:}") String apiKey,
+            @Value("${jajanku.ai.model:deepseek-v4-flash}") String model
+    ) {
+        return new AiSamplePlaceGenerator(aiHttpTransport, objectMapper, businessClock, baseUrl, apiKey, model);
+    }
+
+    @Bean
+    public RuleBasedSamplePlaceGenerator ruleBasedSamplePlaceGenerator(Clock businessClock) {
+        return new RuleBasedSamplePlaceGenerator(businessClock);
+    }
+
+    @Bean
+    public SamplePlaceUseCase samplePlaceUseCase(
+            PlaceUseCase placeUseCase,
+            AiSamplePlaceGenerator aiSamplePlaceGenerator,
+            RuleBasedSamplePlaceGenerator ruleBasedSamplePlaceGenerator
+    ) {
+        return new SamplePlaceUseCase(placeUseCase, aiSamplePlaceGenerator, ruleBasedSamplePlaceGenerator);
     }
 
     @Bean

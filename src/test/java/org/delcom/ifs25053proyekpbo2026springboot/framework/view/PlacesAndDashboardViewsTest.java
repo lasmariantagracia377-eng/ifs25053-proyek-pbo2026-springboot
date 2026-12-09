@@ -74,6 +74,10 @@ class PlacesAndDashboardViewsTest {
         assertThat(_get(H1.class).getText()).isEqualTo("Hari ini makan apa?");
         assertThat(_find(EmptyState.class)).hasSize(1);
 
+        // Buat data contoh AI (fallback lokal pada profil test) lalu verifikasi kartu muncul
+        _click(_get(Button.class, spec -> spec.withText("Buat Data Contoh AI")));
+        assertThat(_find(PlaceCard.class)).hasSize(4);
+
         // Input cepat minimal nama + kategori lewat PlaceFormDialog
         _click(_get(Button.class, spec -> spec.withText("Catat Tempat Baru")));
         Dialog form = _get(Dialog.class);
@@ -81,7 +85,7 @@ class PlacesAndDashboardViewsTest {
         _setValue(_get(form, ComboBox.class, spec -> spec.withLabel("Kategori")), PlaceCategory.WARUNG);
         _click(_get(form, Button.class, spec -> spec.withText("Simpan Tempat")));
 
-        assertThat(_find(PlaceCard.class)).hasSize(1);
+        assertThat(placeUseCase.getStats(user.id()).total()).isEqualTo(5);
 
         // Tambah 13 tempat lagi untuk menguji pagination 12/halaman
         for (int i = 1; i <= 13; i++) {
@@ -93,7 +97,7 @@ class PlacesAndDashboardViewsTest {
         UI.getCurrent().navigate("places");
         assertThat(_find(PlaceCard.class)).hasSize(12);
         _click(_get(Button.class, spec -> spec.withText("Muat lebih banyak")));
-        assertThat(_find(PlaceCard.class)).hasSize(14);
+        assertThat(_find(PlaceCard.class)).hasSize(18);
 
         // Filter dengan keyword -> muncul 1 kartu lalu tandai sudah dikunjungi
         _setValue(_get(TextField.class, spec -> spec.withLabel("Cari tempat, area, atau menu")), "Pak Kumis");
@@ -102,7 +106,7 @@ class PlacesAndDashboardViewsTest {
         Dialog visitedDialog = _get(Dialog.class);
         _click(_get(visitedDialog, Button.class, spec -> spec.withText("Simpan Kunjungan")));
 
-        assertThat(placeUseCase.getStats(user.id()).visited()).isEqualTo(1);
+        assertThat(placeUseCase.getStats(user.id()).visited()).isEqualTo(3);
     }
 
     private static final class VaadinServiceAccessor {

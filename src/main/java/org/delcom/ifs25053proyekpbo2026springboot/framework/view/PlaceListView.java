@@ -31,6 +31,7 @@ import org.delcom.ifs25053proyekpbo2026springboot.framework.auth.AuthSession;
 import org.delcom.ifs25053proyekpbo2026springboot.framework.view.component.EmptyState;
 import org.delcom.ifs25053proyekpbo2026springboot.framework.view.component.PlaceCard;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.PlaceUseCase;
+import org.delcom.ifs25053proyekpbo2026springboot.usecase.SamplePlaceUseCase;
 
 import java.time.Clock;
 import java.util.LinkedHashMap;
@@ -48,6 +49,7 @@ public class PlaceListView extends Div implements BeforeEnterObserver {
 
     private final AuthSession authSession;
     private final PlaceUseCase placeUseCase;
+    private final SamplePlaceUseCase samplePlaceUseCase;
     private final PlacePresenter presenter;
     private final FileStorage fileStorage;
     private final Clock clock;
@@ -69,12 +71,14 @@ public class PlaceListView extends Div implements BeforeEnterObserver {
     public PlaceListView(
             AuthSession authSession,
             PlaceUseCase placeUseCase,
+            SamplePlaceUseCase samplePlaceUseCase,
             PlacePresenter presenter,
             FileStorage fileStorage,
             Clock clock
     ) {
         this.authSession = authSession;
         this.placeUseCase = placeUseCase;
+        this.samplePlaceUseCase = samplePlaceUseCase;
         this.presenter = presenter;
         this.fileStorage = fileStorage;
         this.clock = clock;
@@ -83,7 +87,15 @@ public class PlaceListView extends Div implements BeforeEnterObserver {
 
         Button addBtn = new Button("Catat Tempat Baru", e -> openNewForm());
         addBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        HorizontalLayout header = new HorizontalLayout(new H1("Daftar Tempat Makan"), addBtn);
+        Button sampleBtn = new Button("Buat Data Contoh AI", e -> {
+            User current = authSession.getCurrentUser().orElse(null);
+            if (current != null) {
+                PlaceUiActions.generateSamples(samplePlaceUseCase, current.id(), () -> refresh(false));
+            }
+        });
+        Div headerActions = new Div(addBtn, sampleBtn);
+        headerActions.addClassName(GridStyles.ACTION_GROUP);
+        HorizontalLayout header = new HorizontalLayout(new H1("Daftar Tempat Makan"), headerActions);
         header.setWidthFull();
         header.setJustifyContentMode(com.vaadin.flow.component.orderedlayout.FlexComponent.JustifyContentMode.BETWEEN);
         header.setDefaultVerticalComponentAlignment(com.vaadin.flow.component.orderedlayout.FlexComponent.Alignment.CENTER);

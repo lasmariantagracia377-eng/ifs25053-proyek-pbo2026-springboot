@@ -60,7 +60,7 @@ public class AiResponseParser {
         }
     }
 
-    private static String extractTextContent(JsonNode root, String rawFallback) {
+    static String extractTextContent(JsonNode root, String rawFallback) {
         JsonNode choices = root.path("choices");
         if (choices.isArray() && !choices.isEmpty()) {
             return choices.get(0).path("message").path("content").asString("");
@@ -72,7 +72,7 @@ public class AiResponseParser {
         return rawFallback;
     }
 
-    private static String stripCodeFences(String text) {
+    static String stripCodeFences(String text) {
         String trimmed = text.trim();
         if (trimmed.startsWith("```")) {
             int firstNewline = trimmed.indexOf('\n');
@@ -109,7 +109,7 @@ public class AiResponseParser {
         return new RecommendationItem(placeId, title, reason, searchQuery);
     }
 
-    private static String limitText(String text, int maxLen) {
+    static String limitText(String text, int maxLen) {
         return text.length() <= maxLen ? text : text.substring(0, maxLen);
     }
 }

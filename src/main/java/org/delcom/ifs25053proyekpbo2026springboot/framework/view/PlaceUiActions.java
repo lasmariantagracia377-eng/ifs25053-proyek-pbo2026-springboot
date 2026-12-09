@@ -11,7 +11,9 @@ import org.delcom.ifs25053proyekpbo2026springboot.adapter.presenter.PlacePresent
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.storage.FileStorage;
 import org.delcom.ifs25053proyekpbo2026springboot.domain.entity.Place;
 import org.delcom.ifs25053proyekpbo2026springboot.domain.exception.DomainException;
+import org.delcom.ifs25053proyekpbo2026springboot.domain.model.SampleGenerationResult;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.PlaceUseCase;
+import org.delcom.ifs25053proyekpbo2026springboot.usecase.SamplePlaceUseCase;
 
 import java.time.Clock;
 import java.time.LocalDate;
@@ -37,6 +39,20 @@ public final class PlaceUiActions {
                     3000, Notification.Position.TOP_CENTER);
             onChanged.run();
         }).open();
+    }
+
+    public static void generateSamples(
+            SamplePlaceUseCase samplePlaceUseCase,
+            int actorId,
+            Runnable onChanged
+    ) {
+        try {
+            SampleGenerationResult result = samplePlaceUseCase.generateSamples(actorId);
+            Notification.show(result.notice(), 4000, Notification.Position.TOP_CENTER);
+            onChanged.run();
+        } catch (DomainException ex) {
+            Notification.show(ex.getMessage(), 4000, Notification.Position.TOP_CENTER);
+        }
     }
 
     public static void openDetail(

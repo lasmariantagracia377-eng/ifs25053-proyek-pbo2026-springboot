@@ -47,14 +47,37 @@ public class ClaudeRecommendationEngine implements IRecommendationEngine {
 
     @Override
     public List<RecommendationItem> recommend(RecommendationContext context) {
+        String body = postCompletion(
+                transport,
+                objectMapper,
+                baseUrl,
+                apiKey,
+                model,
+                promptBuilder.buildSystemPrompt(),
+                promptBuilder.buildUserPrompt(context),
+                700
+        );
+        return parser.parse(body, context);
+    }
+
+    static String postCompletion(
+            AiHttpTransport transport,
+            ObjectMapper objectMapper,
+            String baseUrl,
+            String apiKey,
+            String model,
+            String systemPrompt,
+            String userPrompt,
+            int maxTokens
+    ) {
         if (apiKey == null || apiKey.isBlank()) {
             throw new AiUnavailableException("API key AI belum dikonfigurasi");
         }
         boolean anthropic = baseUrl.trim().endsWith("/messages");
         String targetUrl = anthropic ? baseUrl.trim() : resolveChatCompletionsUrl(baseUrl);
         Map<String, Object> requestBody = anthropic
-                ? buildAnthropicBody(context)
-                : buildOpenAiBody(context);
+                ? buildAnthropicBody(model, systemPrompt, userPrompt, maxTokens)
+                : buildOpenAiBody(model, systemPrompt, userPrompt, maxTokens);
         Map<String, String> headers = anthropic
                 ? Map.of(
                         "x-api-key", apiKey.trim(),
@@ -74,28 +97,35 @@ public class ClaudeRecommendationEngine implements IRecommendationEngine {
         if (result.statusCode() < 200 || result.statusCode() >= 300) {
             throw new AiUnavailableException("Server AI mengembalikan status " + result.statusCode());
         }
-        return parser.parse(result.body(), context);
+        return result.body();
     }
 
-    private Map<String, Object> buildAnthropicBody(RecommendationContext context) {
+    private static Map<String, Object> buildAnthropicBody(
+            String model,
+            String systemPrompt,
+            String userPrompt,
+            int maxTokens
+    ) {
         return Map.of(
                 "model", model.trim(),
-                "max_tokens", 700,
-                "system", promptBuilder.buildSystemPrompt(),
-                "messages", List.of(Map.of(
-                        "role", "user",
-                        "content", promptBuilder.buildUserPrompt(context)
-                ))
+                "max_tokens", maxTokens,
+                "system", systemPrompt,
+                "messages", List.of(Map.of("role", "user", "content", userPrompt))
         );
     }
 
-    private Map<String, Object> buildOpenAiBody(RecommendationContext context) {
+    private static Map<String, Object> buildOpenAiBody(
+            String model,
+            String systemPrompt,
+            String userPrompt,
+            int maxTokens
+    ) {
         return Map.of(
                 "model", model.trim(),
-                "max_tokens", 700,
+                "max_tokens", maxTokens,
                 "messages", List.of(
-                        Map.of("role", "system", "content", promptBuilder.buildSystemPrompt()),
-                        Map.of("role", "user", "content", promptBuilder.buildUserPrompt(context))
+                        Map.of("role", "system", "content", systemPrompt),
+                        Map.of("role", "user", "content", userPrompt)
                 )
         );
     }

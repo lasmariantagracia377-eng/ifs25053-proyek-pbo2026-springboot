@@ -4,9 +4,11 @@ import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.AiHttpTransport;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.AiResponseParser;
+import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.AiSamplePlaceGenerator;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.ClaudeRecommendationEngine;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.PromptBuilder;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.RuleBasedRecommendationEngine;
+import org.delcom.ifs25053proyekpbo2026springboot.adapter.ai.RuleBasedSamplePlaceGenerator;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.presenter.PlacePresenter;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.security.TokenSigner;
 import org.delcom.ifs25053proyekpbo2026springboot.adapter.storage.FileStorage;
@@ -18,6 +20,7 @@ import org.delcom.ifs25053proyekpbo2026springboot.framework.auth.AuthSession;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.AuthUseCase;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.PlaceUseCase;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.RecommendationUseCase;
+import org.delcom.ifs25053proyekpbo2026springboot.usecase.SamplePlaceUseCase;
 import org.delcom.ifs25053proyekpbo2026springboot.usecase.UserUseCase;
 import org.h2.jdbcx.JdbcDataSource;
 import org.junit.jupiter.api.Test;
@@ -72,11 +75,16 @@ class AppConfigTest {
         UserUseCase userUseCase = cfg.userUseCase(userRepo, placeRepo, storage);
         RecommendationUseCase recoUseCase = cfg.recommendationUseCase(
                 placeRepo, recoRepo, claude, fallback, promptBuilder, clock, 10);
+        AiSamplePlaceGenerator aiSampleGen = cfg.aiSamplePlaceGenerator(
+                transport, mapper, clock, "https://delcom.org/api/v1", "", "deepseek-v4-flash");
+        RuleBasedSamplePlaceGenerator ruleSampleGen = cfg.ruleBasedSamplePlaceGenerator(clock);
+        SamplePlaceUseCase sampleUseCase = cfg.samplePlaceUseCase(placeUseCase, aiSampleGen, ruleSampleGen);
         AuthSession authSession = cfg.authSession(signer, userUseCase, false);
 
         assertThat(presenter).isNotNull();
         assertThat(placeUseCase).isNotNull();
         assertThat(recoUseCase).isNotNull();
+        assertThat(sampleUseCase).isNotNull();
         assertThat(authSession).isNotNull();
 
         ApplicationRunner runner = cfg.schemaAndAdminRunner(ds, authUseCase, "root", "rootpass", "Root Admin");
