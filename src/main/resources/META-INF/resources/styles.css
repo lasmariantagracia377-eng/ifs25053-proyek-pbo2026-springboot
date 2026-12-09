@@ -388,3 +388,7 @@ vaadin-button[theme~="primary"]:hover:not([disabled]) {
     animation: none !important;
   }
 }
+
+vaadin-connection-indicator:not([offline]):not([reconnecting]):not([expanded]) .v-status-message {
+  display: none;
+}

@@ -2,6 +2,7 @@ package org.delcom.ifs25053proyekpbo2026springboot;
 
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.page.AppShellConfigurator;
+import com.vaadin.flow.component.page.Inline;
 import com.vaadin.flow.component.page.Meta;
 import com.vaadin.flow.component.page.Push;
 import com.vaadin.flow.router.PageTitle;
@@ -38,5 +39,31 @@ public class App implements AppShellConfigurator {
     public void configurePage(AppShellSettings settings) {
         settings.addFavIcon("icon", "icons/icon.png", "192x192");
         settings.addLink("icon", "icons/favicon.svg");
+        settings.addInlineWithContents(
+                Inline.Position.APPEND,
+                """
+                (function () {
+                    const mark = () => {
+                        const el = document.querySelector('vaadin-connection-indicator');
+                        if (el && !el.hasAttribute('role')) {
+                            el.setAttribute('role', 'region');
+                            el.setAttribute('aria-label', 'Status koneksi');
+                        }
+                    };
+                    const observeBody = () => {
+                        mark();
+                        if (document.body) {
+                            new MutationObserver(mark).observe(document.body, { childList: true });
+                        }
+                    };
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', observeBody);
+                    } else {
+                        observeBody();
+                    }
+                })();
+                """,
+                Inline.Wrapping.JAVASCRIPT
+        );
     }
 }

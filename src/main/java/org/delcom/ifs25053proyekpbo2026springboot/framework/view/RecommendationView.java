@@ -87,6 +87,7 @@ public class RecommendationView extends Div implements BeforeEnterObserver {
         this.dailyQuota = dailyQuota;
 
         addClassName(GridStyles.PAGE);
+        getElement().setAttribute("role", "main");
         configureForm();
 
         Button askBtn = new Button("Cari Rekomendasi", e -> generate());

@@ -54,6 +54,7 @@ public class UserPlacesView extends Div implements BeforeEnterObserver {
         this.clock = clock;
 
         addClassName(GridStyles.PAGE);
+        getElement().setAttribute("role", "main");
         host.setWidthFull();
         add(host);
     }

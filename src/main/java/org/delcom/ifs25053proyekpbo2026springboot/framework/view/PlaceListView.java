@@ -84,6 +84,7 @@ public class PlaceListView extends Div implements BeforeEnterObserver {
         this.clock = clock;
 
         addClassName(GridStyles.PAGE);
+        getElement().setAttribute("role", "main");
 
         Button addBtn = new Button("Catat Tempat Baru", e -> openNewForm());
         addBtn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
