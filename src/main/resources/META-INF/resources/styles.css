@@ -108,10 +108,11 @@ vaadin-button[theme~="primary"]:hover:not([disabled]) {
 }
 
 .jj-card {
+  width: 100%;
   background-color: var(--jj-bg-surface);
   border: 1px solid var(--jj-border);
   border-radius: var(--jj-radius-card);
-  padding: var(--jj-space-2);
+  padding: var(--jj-space-3);
   box-sizing: border-box;
 }
 
@@ -144,6 +145,8 @@ vaadin-button[theme~="primary"]:hover:not([disabled]) {
 }
 
 .jj-hero-actions {
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -162,13 +165,14 @@ vaadin-button[theme~="primary"]:hover:not([disabled]) {
 }
 
 .jj-stats-grid {
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
   gap: var(--jj-space-2);
 }
 
 .jj-stat-card {
-  background-color: var(--jj-bg-surface);
+  background-color: var(--jj-bg-page);
   border: 1px solid var(--jj-border);
   border-radius: var(--jj-radius-card);
   padding: var(--jj-space-2);
@@ -190,6 +194,7 @@ vaadin-button[theme~="primary"]:hover:not([disabled]) {
 }
 
 .jj-grid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--jj-space-2);
@@ -275,6 +280,8 @@ vaadin-button[theme~="primary"]:hover:not([disabled]) {
 }
 
 .jj-notice {
+  width: 100%;
+  box-sizing: border-box;
   border-radius: var(--jj-radius-control);
   padding: 12px var(--jj-space-2);
   border: 1px solid var(--jj-border);
@@ -295,6 +302,8 @@ vaadin-button[theme~="primary"]:hover:not([disabled]) {
 }
 
 .jj-empty-state {
+  width: 100%;
+  box-sizing: border-box;
   background-color: var(--jj-bg-surface);
   border: 1px dashed var(--jj-border);
   border-radius: var(--jj-radius-card);
@@ -307,6 +316,8 @@ vaadin-button[theme~="primary"]:hover:not([disabled]) {
 }
 
 .jj-filter-bar {
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   gap: var(--jj-space-1);

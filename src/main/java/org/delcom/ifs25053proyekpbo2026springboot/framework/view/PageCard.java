@@ -13,6 +13,7 @@ public class PageCard extends VerticalLayout {
         setPadding(false);
         setSpacing(true);
         setWidthFull();
+        setDefaultHorizontalComponentAlignment(Alignment.STRETCH);
         add(children);
     }
 }
