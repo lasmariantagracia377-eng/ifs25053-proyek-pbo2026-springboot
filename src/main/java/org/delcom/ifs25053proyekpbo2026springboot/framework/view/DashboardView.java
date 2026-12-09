@@ -62,6 +62,7 @@ public class DashboardView extends Div implements BeforeEnterObserver {
         this.clock = clock;
 
         addClassName(GridStyles.PAGE);
+        getElement().setAttribute("role", "main");
         contentHost.setWidthFull();
         add(contentHost);
     }

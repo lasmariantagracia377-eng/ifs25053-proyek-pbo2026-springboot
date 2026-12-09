@@ -52,7 +52,8 @@ public class ProfileView extends Div implements BeforeEnterObserver {
         this.fileStorage = fileStorage;
 
         addClassName(GridStyles.PAGE);
-
+        getElement().setAttribute("role", "main");
+        
         H1 title = new H1("Profil Saya");
         avatarImage.addClassName(GridStyles.AVATAR);
         avatarImage.setWidth("64px");

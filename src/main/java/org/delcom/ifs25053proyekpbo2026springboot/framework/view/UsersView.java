@@ -31,6 +31,7 @@ public class UsersView extends Div implements BeforeEnterObserver {
         this.authSession = authSession;
         this.userUseCase = userUseCase;
         addClassName(GridStyles.PAGE);
+        getElement().setAttribute("role", "main");
         host.setWidthFull();
         add(host);
     }

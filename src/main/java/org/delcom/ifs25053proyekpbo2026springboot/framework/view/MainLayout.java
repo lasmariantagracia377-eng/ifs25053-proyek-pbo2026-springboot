@@ -47,6 +47,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
             authSession.logout();
             getUI().ifPresent(ui -> ui.navigate(LoginView.class));
         });
+        logoutBtn.setId("logout-button");
         logoutBtn.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
 
         Div rightGroup = new Div(userNameSpan, logoutBtn);

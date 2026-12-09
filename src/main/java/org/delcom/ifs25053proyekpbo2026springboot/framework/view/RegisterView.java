@@ -55,11 +55,15 @@ public class RegisterView extends Main implements BeforeEnterObserver {
         Paragraph subtitle = new Paragraph("Catat warung, kafe, dan jajanan favoritmu sendiri.");
         subtitle.addClassName(GridStyles.MUTED);
 
+        usernameField.setId("register-username");
         usernameField.setWidthFull();
         usernameField.setPlaceholder("contoh: rani.putri");
+        fullNameField.setId("register-fullname");
         fullNameField.setWidthFull();
         fullNameField.setPlaceholder("Nama panggilan atau lengkap");
 
+
+        passwordField.setId("register-password");   
         passwordField.setWidthFull();
         passwordField.setValueChangeMode(ValueChangeMode.EAGER);
         passwordField.addValueChangeListener(e -> updateStrength(e.getValue()));
@@ -80,6 +84,7 @@ public class RegisterView extends Main implements BeforeEnterObserver {
         errorBanner.setVisible(false);
 
         Button submit = new Button("Daftar Akun", e -> handleRegister());
+        submit.setId("register-submit");
         submit.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         submit.setWidthFull();
         submit.addClickShortcut(Key.ENTER);

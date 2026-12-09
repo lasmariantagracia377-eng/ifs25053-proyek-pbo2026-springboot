@@ -1,5 +1,6 @@
 package org.delcom.ifs25053proyekpbo2026springboot;
 
+import com.vaadin.flow.server.AppShellSettings;
 import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -13,7 +14,8 @@ class AppTest {
         App.Launcher original = App.launcher;
         AtomicBoolean called = new AtomicBoolean(false);
         try {
-            new App();
+            App app = new App();
+            app.configurePage(new AppShellSettings());
             App.launcher = (source, args) -> {
                 assertThat(source).isEqualTo(App.class);
                 assertThat(args).containsExactly("--test");

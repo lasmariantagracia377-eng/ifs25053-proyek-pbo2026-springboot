@@ -51,10 +51,12 @@ public class LoginView extends Main implements BeforeEnterObserver {
         Paragraph subtitle = new Paragraph("Buka catatan tempat makan favoritmu dan cari ide makan hari ini.");
         subtitle.addClassName(GridStyles.MUTED);
 
+        usernameField.setId("login-username");
         usernameField.setWidthFull();
         usernameField.setRequiredIndicatorVisible(true);
         usernameField.setPlaceholder("contoh: rani.putri");
 
+        passwordField.setId("login-password");
         passwordField.setWidthFull();
         passwordField.setRequiredIndicatorVisible(true);
 
@@ -62,6 +64,7 @@ public class LoginView extends Main implements BeforeEnterObserver {
         errorBanner.setVisible(false);
 
         Button submit = new Button("Masuk", e -> handleLogin());
+        submit.setId("login-submit");
         submit.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         submit.setWidthFull();
         submit.addClickShortcut(Key.ENTER);
