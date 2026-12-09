@@ -50,6 +50,40 @@ class ClaudeRecommendationEngineTest {
     }
 
     @Test
+    void callsOpenAiCompatibleEndpointAndNormalizesUrl() {
+        ObjectMapper mapper = new ObjectMapper();
+        PromptBuilder pb = new PromptBuilder(mapper);
+        AiResponseParser parser = new AiResponseParser(mapper);
+
+        AiHttpTransport transportFromBase = (url, headers, body, ct, rt) -> {
+            assertThat(url).isEqualTo("https://delcom.org/api/v1/chat/completions");
+            assertThat(headers).containsEntry("Authorization", "Bearer llm-test")
+                    .containsEntry("Content-Type", "application/json");
+            assertThat(body).contains("\"model\":\"deepseek-v4-flash\"")
+                    .contains("\"role\":\"system\"")
+                    .contains("\"role\":\"user\"");
+            return new AiHttpTransport.HttpResult(200, """
+                    {"choices":[{"message":{"content":"{\\"items\\":[{\\"placeId\\":null,\\"title\\":\\"Pisang Goreng\\",\\"reason\\":\\"Cocok buat ngemil\\",\\"searchQuery\\":\\"pisang goreng\\"}]}"}}]}
+                    """);
+        };
+
+        ClaudeRecommendationEngine fromBase = new ClaudeRecommendationEngine(
+                transportFromBase, pb, parser, mapper, "https://delcom.org/api/v1/", " llm-test ", "deepseek-v4-flash ");
+        assertThat(fromBase.recommend(CONTEXT).getFirst().title()).isEqualTo("Pisang Goreng");
+
+        AiHttpTransport transportDirect = (url, headers, body, ct, rt) -> {
+            assertThat(url).isEqualTo("https://delcom.org/api/v1/chat/completions");
+            return new AiHttpTransport.HttpResult(200, """
+                    {"choices":[{"message":{"content":"{\\"items\\":[{\\"placeId\\":null,\\"title\\":\\"Kue Balok\\",\\"reason\\":\\"Hangat\\",\\"searchQuery\\":\\"kue balok\\"}]}"}}]}
+                    """);
+        };
+
+        ClaudeRecommendationEngine direct = new ClaudeRecommendationEngine(
+                transportDirect, pb, parser, mapper, "https://delcom.org/api/v1/chat/completions", "llm-test", "deepseek-v4-flash");
+        assertThat(direct.recommend(CONTEXT).getFirst().title()).isEqualTo("Kue Balok");
+    }
+
+    @Test
     void throwsAiUnavailableWhenKeyMissingOrStatusNon2xx() {
         ObjectMapper mapper = new ObjectMapper();
         PromptBuilder pb = new PromptBuilder(mapper);

@@ -107,7 +107,16 @@ class AiResponseParserTest {
                 .isInstanceOf(AiUnavailableException.class);
         assertThatThrownBy(() -> parser.parse("{\"content\":[],\"items\":[]}", exploreCtx))
                 .isInstanceOf(AiUnavailableException.class);
+        assertThatThrownBy(() -> parser.parse("{\"choices\":[],\"items\":[]}", exploreCtx))
+                .isInstanceOf(AiUnavailableException.class);
         assertThatThrownBy(() -> parser.parse("{\"items\":[{\"placeId\":88,\"title\":\"X\",\"reason\":\"Y\"}]}", collectionCtx))
                 .isInstanceOf(AiUnavailableException.class);
+
+        String openAiEnvelope = """
+                {"choices":[{"message":{"content":"{\\"items\\":[{\\"placeId\\":null,\\"title\\":\\"Bakso\\",\\"reason\\":\\"Kuah hangat\\",\\"searchQuery\\":\\"bakso\\"}]}"}}]}
+                """;
+        List<RecommendationItem> openAiItems = parser.parse(openAiEnvelope, exploreCtx);
+        assertThat(openAiItems).hasSize(1);
+        assertThat(openAiItems.getFirst().title()).isEqualTo("Bakso");
     }
 }

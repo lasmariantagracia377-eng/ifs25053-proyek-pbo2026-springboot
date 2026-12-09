@@ -15,7 +15,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Pengurai respons JSON dari Anthropic Messages API menjadi daftar RecommendationItem yang tervalidasi.
+ * Pengurai respons JSON dari OpenAI Chat Completions atau Anthropic Messages API menjadi RecommendationItem yang tervalidasi.
  */
 public class AiResponseParser {
 
@@ -61,6 +61,10 @@ public class AiResponseParser {
     }
 
     private static String extractTextContent(JsonNode root, String rawFallback) {
+        JsonNode choices = root.path("choices");
+        if (choices.isArray() && !choices.isEmpty()) {
+            return choices.get(0).path("message").path("content").asString("");
+        }
         JsonNode content = root.path("content");
         if (content.isArray() && !content.isEmpty()) {
             return content.get(0).path("text").asString("");

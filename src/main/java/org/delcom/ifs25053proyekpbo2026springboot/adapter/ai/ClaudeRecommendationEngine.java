@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Mesin rekomendasi berbasis Anthropic Messages API.
+ * Mesin rekomendasi berbasis AI (mendukung endpoint OpenAI-compatible Chat Completions dan Anthropic Messages API).
  */
 public class ClaudeRecommendationEngine implements IRecommendationEngine {
 
@@ -50,23 +50,22 @@ public class ClaudeRecommendationEngine implements IRecommendationEngine {
         if (apiKey == null || apiKey.isBlank()) {
             throw new AiUnavailableException("API key AI belum dikonfigurasi");
         }
-        Map<String, Object> requestBody = Map.of(
-                "model", model,
-                "max_tokens", 700,
-                "system", promptBuilder.buildSystemPrompt(),
-                "messages", List.of(Map.of(
-                        "role", "user",
-                        "content", promptBuilder.buildUserPrompt(context)
-                ))
-        );
-        Map<String, String> headers = Map.of(
-                "x-api-key", apiKey,
-                "anthropic-version", ANTHROPIC_VERSION,
-                "content-type", "application/json"
-        );
+        boolean anthropic = baseUrl.trim().endsWith("/messages");
+        String targetUrl = anthropic ? baseUrl.trim() : resolveChatCompletionsUrl(baseUrl);
+        Map<String, Object> requestBody = anthropic
+                ? buildAnthropicBody(context)
+                : buildOpenAiBody(context);
+        Map<String, String> headers = anthropic
+                ? Map.of(
+                        "x-api-key", apiKey.trim(),
+                        "anthropic-version", ANTHROPIC_VERSION,
+                        "content-type", "application/json")
+                : Map.of(
+                        "Authorization", "Bearer " + apiKey.trim(),
+                        "Content-Type", "application/json");
 
         AiHttpTransport.HttpResult result = transport.post(
-                baseUrl,
+                targetUrl,
                 headers,
                 objectMapper.writeValueAsString(requestBody),
                 CONNECT_TIMEOUT,
@@ -76,5 +75,36 @@ public class ClaudeRecommendationEngine implements IRecommendationEngine {
             throw new AiUnavailableException("Server AI mengembalikan status " + result.statusCode());
         }
         return parser.parse(result.body(), context);
+    }
+
+    private Map<String, Object> buildAnthropicBody(RecommendationContext context) {
+        return Map.of(
+                "model", model.trim(),
+                "max_tokens", 700,
+                "system", promptBuilder.buildSystemPrompt(),
+                "messages", List.of(Map.of(
+                        "role", "user",
+                        "content", promptBuilder.buildUserPrompt(context)
+                ))
+        );
+    }
+
+    private Map<String, Object> buildOpenAiBody(RecommendationContext context) {
+        return Map.of(
+                "model", model.trim(),
+                "max_tokens", 700,
+                "messages", List.of(
+                        Map.of("role", "system", "content", promptBuilder.buildSystemPrompt()),
+                        Map.of("role", "user", "content", promptBuilder.buildUserPrompt(context))
+                )
+        );
+    }
+
+    private static String resolveChatCompletionsUrl(String url) {
+        String trimmed = url.trim();
+        while (trimmed.endsWith("/")) {
+            trimmed = trimmed.substring(0, trimmed.length() - 1);
+        }
+        return trimmed.endsWith("/chat/completions") ? trimmed : trimmed + "/chat/completions";
     }
 }

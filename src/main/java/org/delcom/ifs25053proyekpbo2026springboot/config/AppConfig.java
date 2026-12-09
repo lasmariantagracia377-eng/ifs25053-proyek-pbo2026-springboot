@@ -112,9 +112,9 @@ public class AppConfig {
             PromptBuilder promptBuilder,
             AiResponseParser aiResponseParser,
             ObjectMapper objectMapper,
-            @Value("${jajanku.ai.base-url:https://api.anthropic.com/v1/messages}") String baseUrl,
+            @Value("${jajanku.ai.base-url:https://delcom.org/api/v1}") String baseUrl,
             @Value("${jajanku.ai.api-key:}") String apiKey,
-            @Value("${jajanku.ai.model:claude-haiku-4-5}") String model
+            @Value("${jajanku.ai.model:deepseek-v4-flash}") String model
     ) {
         return new ClaudeRecommendationEngine(
                 aiHttpTransport, promptBuilder, aiResponseParser, objectMapper, baseUrl, apiKey, model);
